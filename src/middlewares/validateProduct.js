@@ -1,6 +1,4 @@
 // Este middleware se encarga de validar los campos 'name', 'price' y 'stock' recibidos en el cuerpo de la petición.
-// Dado que la petición puede procesarse como FormData (Multer) para adjuntar imágenes,
-// los campos numéricos suelen enviarse como strings y aquí los validamos, convertimos y reinyectamos limpios en req.body.
 export const validateProduct = (req, res, next) => {
   const { name, price, stock, genre, director, releaseYear } = req.body
 
@@ -65,7 +63,6 @@ export const validateProduct = (req, res, next) => {
       })
     }
 
-    // Almacenamos el stock ya parseado en la request
     req.body.stock = parsedStock;
   }
 

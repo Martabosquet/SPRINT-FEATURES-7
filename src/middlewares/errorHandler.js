@@ -1,6 +1,11 @@
 export const errorHandler = (error, req, res, _next) => {
     console.error("❌ Error capturado en el handler:", error.message);
 
+    if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
+        error.statusCode = 400;
+        error.message = "El cuerpo de la petición no contiene un JSON válido.";
+    }
+
     // Error de clave duplicada en Prisma ('P2002') o en Mongoose (11000)
     if (error.code === 'P2002' || error.code === 11000) {
         error.statusCode = 409;

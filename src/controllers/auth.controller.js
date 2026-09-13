@@ -214,7 +214,6 @@ const getProfile = async (req, res, next) => {
 
 const getDashboardStats = async (req, res, next) => {
   try {
-    // Si tienes los métodos en tu authService o servicios específicos:
     const stats = await authService.getDashboardStats();
 
     res.json({
@@ -251,9 +250,6 @@ const updateProfile = async (req, res, next) => {
     if (email !== undefined) {
       dataToUpdate.email = email;
     }
-
-
-    // Si se ha enviado una nueva imagen, la subimos a Cloudinary.
 
     if (req.file) {
 

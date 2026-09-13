@@ -16,7 +16,7 @@ export const createReview = async (req, res, next) => {
         const reviewData = {
             ...req.body,
             userId: String(req.user.id),
-            userName: req.user.name || req.body.userName || "Anónimo", // Añadimos esto para asegurar que el nombre viaja al servicio
+            userName: req.user.name || req.body.userName || "Anónimo", // asegura que el nombre viaja al servicio
             productId,
         }
 
@@ -86,18 +86,13 @@ export const getAllReviewsForAdmin = async (req, res, next) => {
                 let productName = "Película desconocida";
 
                 if (review.productId) {
-                    try {
-                        // Como el id en Product es String (cuid), pasamos review.productId directamente
-                        const product = await prisma.product.findUnique({
-                            where: { id: review.productId },
-                            select: { name: true } // El campo en tu schema es 'name'
-                        });
+                    const product = await prisma.product.findUnique({
+                        where: { id: review.productId },
+                        select: { name: true }
+                    });
 
-                        if (product && product.name) {
-                            productName = product.name;
-                        }
-                    } catch (e) {
-                        console.error("Error buscando producto:", e);
+                    if (product?.name) {
+                        productName = product.name;
                     }
                 }
 
@@ -155,17 +150,13 @@ export const getMyReviews = async (req, res, next) => {
                 let productName = "Película desconocida";
 
                 if (review.productId) {
-                    try {
-                        const product = await prisma.product.findUnique({
-                            where: { id: review.productId },
-                            select: { name: true }
-                        });
+                    const product = await prisma.product.findUnique({
+                        where: { id: review.productId },
+                        select: { name: true }
+                    });
 
-                        if (product && product.name) {
-                            productName = product.name;
-                        }
-                    } catch (e) {
-                        console.error("Error buscando producto:", e);
+                    if (product?.name) {
+                        productName = product.name;
                     }
                 }
 
@@ -174,7 +165,7 @@ export const getMyReviews = async (req, res, next) => {
 
                 return {
                     ...reviewObj,
-                    productName // Esto complementará el nombre de la película para el usuario
+                    productName // Agrega el nombre de la película para el usuario
                 };
             })
         );

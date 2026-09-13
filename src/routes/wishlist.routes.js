@@ -3,7 +3,6 @@
 import express from "express"
 import * as wishlistController from "../controllers/wishlist.controller.js"
 import { authMiddleware } from "../middlewares/authenticate.js"
-//import { requireRole } from "../middlewares/requireRole.js"
 
 const router = express.Router()
 
@@ -14,5 +13,3 @@ router.post("/api/wishlist/:productId", authMiddleware, wishlistController.toggl
 router.delete("/api/wishlist/:id", authMiddleware, wishlistController.removeFromWishlist);
 
 export default router
-
-// Nota: Quitamos requireRole("admin") para que cualquier usuario pueda gestionar sus propios favoritos

@@ -37,7 +37,6 @@ describe("🔐 AUTH ENDPOINTS", () => {
       expect(res.statusCode).toBe(201)
       expect(res.body.ok).toBe(true)
       expect(res.body.data).toMatchObject({ id: 1, email: "test@example.com", role: "user" })
-      // 💡 CORREGIDO: Se ajusta a los 3 parámetros reales enviados por el controlador
       expect(authService.registerUser).toHaveBeenCalledWith("Test User", "test@example.com", "password123")
     })
   })

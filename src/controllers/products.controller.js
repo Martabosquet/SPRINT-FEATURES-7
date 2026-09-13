@@ -32,7 +32,7 @@ const getProductById = async (req, res, next) => {
 const createProduct = async (req, res, next) => {
   try {
     const productData = req.body;
-    const file = req.file; // Extraemos el archivo cargado (imagen) si está presente (gracias a Multer)
+    const file = req.file;
     const newProduct = await productsService.createProduct(productData, file);
     res.status(201).json({ ok: true, data: newProduct });
   } catch (error) {
@@ -43,8 +43,7 @@ const createProduct = async (req, res, next) => {
 const updateProduct = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const file = req.file; // Igual que en createProduct, soportamos actualizar la imagen
-    // delegamos en el service, que sí filtra los campos permitidos y sí sube la imagen a Cloudinary si llega.
+    const file = req.file;
     const updatedProduct = await productsService.updateProduct(id, req.body, file);
     return res.json({ ok: true, data: updatedProduct });
   } catch (error) {

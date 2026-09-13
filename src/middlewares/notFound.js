@@ -1,12 +1,7 @@
 // MIDDLEWARE PARA RUTAS INEXISTENTES (404)
 // Captura cualquier petición HTTP dirigida a una URL o método que no esté registrado en los enrutadores.
-export const notFound = (req, res) => {
-    res.status(404).json({
-        ok: false,
-        error: `Ruta no encontrada: ${req.method} ${req.url}`,
-    })
+export const notFound = (req, res, next) => {
+    const error = new Error(`Ruta no encontrada: ${req.method} ${req.url}`)
+    error.statusCode = 404
+    next(error)
 }
-
-// Nota de Buenas Prácticas:
-// No llamamos a next() después de enviar la respuesta. Esto prevendría errores del tipo "Cannot set headers
-// after they are sent to the client" que ocurren si se intentara ejecutar un middleware posterior (como el errorHandler).

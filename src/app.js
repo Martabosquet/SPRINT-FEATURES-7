@@ -1,4 +1,4 @@
-// IMPORTACIONES DE LIBRERÍAS DE TERCEROS (Dependencias npm)
+// IMPORTACIONES DE LIBRERÍAS DE TERCEROS
 import express from 'express';
 import cookieParser from "cookie-parser";
 import helmet from "helmet";

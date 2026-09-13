@@ -1,4 +1,6 @@
-// services/email.service.js
+// Nota de diseño: Los estilos inline son obligatorios en plantillas de correo electrónico porque la gran mayoría de clientes 
+// de email (Gmail, Outlook, etc.) ignoran las hojas de estilo externas y las etiquetas <style> del <head>.
+
 import nodemailer from "nodemailer"
 
 const transporter = nodemailer.createTransport({

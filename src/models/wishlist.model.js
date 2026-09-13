@@ -15,7 +15,7 @@ const wishlistSchema = new mongoose.Schema({
     },
 });
 
-// 🟢 Creamos un índice compuesto único para evitar que se repita la combinación de usuario y producto
+// Creamos un índice compuesto único para evitar que se repita la combinación de usuario y producto
 wishlistSchema.index({ userId: 1, productId: 1 }, { unique: true });
 
 export const Wishlist = mongoose.model("Wishlist", wishlistSchema);

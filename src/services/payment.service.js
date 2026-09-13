@@ -8,8 +8,7 @@ const getShippingCost = (population = "", subtotal = 0) =>
         ? 0
         : STANDARD_SHIPPING_COST
 
-// Calcula el total real del carrito activo del usuario (nunca nos fiamos de un
-// total que mande el frontend) y crea un PaymentIntent en Stripe por ese importe.
+// Calcula el total real del carrito activo del usuario (nunca nos fiamos de un total que mande el frontend) y crea un PaymentIntent en Stripe por ese importe.
 export const createPaymentIntent = async (userId, shippingAddress) => {
     const cart = await prisma.cart.findFirst({
         where: { userId, status: "ACTIVE" },
@@ -30,8 +29,7 @@ export const createPaymentIntent = async (userId, shippingAddress) => {
             error.statusCode = 404
             throw error
         }
-        // Comprobación "blanda" aquí: evita que alguien intente pagar algo sin stock.
-        // La comprobación definitiva (y el descuento real) ocurre en el webhook.
+        // Evita que alguien intente pagar algo sin stock. La comprobación definitiva (y el descuento real) ocurre en el webhook.
         if (item.product.stock < item.quantity) {
             const error = new Error(`No hay suficiente stock para "${item.product.name}"`)
             error.statusCode = 400
